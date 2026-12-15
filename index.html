@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAVALLO | Fashion Store</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f4;color:#191919;font-family:Arial,Tahoma,sans-serif}
+header{background:#171717;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+nav{display:flex;gap:18px;align-items:center}
+a{text-decoration:none}
+nav a{color:white}
+button{cursor:pointer;font:inherit}
+.lang{background:transparent;color:white;border:1px solid #aaa;padding:8px 14px;border-radius:5px}
+.hero{min-height:440px;background:linear-gradient(90deg,#0008,#000b),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;color:white;display:flex;align-items:center;padding:65px 9%}
+.hero h1{font-size:58px;letter-spacing:5px;margin:0}
+.hero p{font-size:18px;color:#ddd}
+.btn{display:inline-block;background:#ad9068;color:white;border:0;padding:13px 25px;margin-top:15px;border-radius:3px}
+section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:30px;letter-spacing:2px}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.category,.product{background:white;padding:14px;text-align:center;border:1px solid #eee}
+.category img,.product img{width:100%;height:240px;object-fit:cover;background:#eee}
+.product h3{margin:12px 0 5px}
+.price{font-weight:bold;color:#98764e;font-size:19px}
+.small{color:#777;font-size:14px}
+.order{background:#171717;color:white;border:0;padding:11px 20px;margin:10px;display:inline-block}
+.empty{grid-column:1/-1;text-align:center;color:#777;padding:35px}
+.about{background:#eee;text-align:center}
+.payment{background:#222;color:white;text-align:center}
+.payment p{color:#ddd}
+.payment strong{color:#d9bc91}
+.contact{background:#f0eee9;text-align:center}
+footer{background:#171717;color:#aaa;text-align:center;padding:30px 15px}
+footer .logo{color:white}
+.smarttap-link{display:inline-block;color:#39bdf8;font-size:24px;font-weight:bold;letter-spacing:2px;margin-top:7px;text-decoration:none;transition:.3s}
+.smarttap-link:hover{color:#fff;transform:scale(1.06)}
+#admin{display:none}
+.panel{background:white;padding:20px;border:1px solid #ddd;max-width:600px;margin:20px auto}
+.panel input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc}
+.delete{background:#a33;color:white;border:0;padding:8px}
+@media(max-width:650px){
+header{padding:15px 4%}
+nav{gap:9px;font-size:12px}
+.logo{font-size:21px}
+.hero h1{font-size:39px}
+.hero{min-height:350px}
+section{padding:40px 5%}
+.category img,.product img{height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">CAVALLO</div>
+<nav>
+<a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a>
+<a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+<a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+<button class="lang" onclick="changeLang()">EN</button>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<p>CAVALLO FASHION</p>
+<h1>STYLE YOUR<br>OWN WAY.</h1>
+<p data-ar="اكتشف أحدث صيحات الموضة والأناقة" data-en="Discover the latest fashion and style">اكتشف أحدث صيحات الموضة والأناقة</p>
+<a href="#products" class="btn" data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</a>
+</div>
+</div>
+
+<section>
+<div class="heading">
+<h2 data-ar="أقسامنا" data-en="OUR COLLECTIONS">أقسامنا</h2>
+<p data-ar="اختار الستايل المناسب ليك" data-en="Choose your favorite style">اختار الستايل المناسب ليك</p>
+</div>
+<div class="categories">
+<div class="category">
+<img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600" alt="Men">
+<h3 data-ar="ملابس رجالي" data-en="Men">ملابس رجالي</h3>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+<h3 data-ar="أحدث الموديلات" data-en="New Arrivals">أحدث الموديلات</h3>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Style">
+<h3 data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</h3>
+</div>
+</div>
+</section>
+
+<section id="products">
+<div class="heading">
+<h2 data-ar="منتجاتنا" data-en="OUR PRODUCTS">منتجاتنا</h2>
+<p data-ar="شوف المنتجات المتاحة في المحل" data-en="Explore available products in our store">شوف المنتجات المتاحة في المحل</p>
+</div>
+<div class="products" id="productList">
+<div class="empty">قريباً سيتم إضافة منتجات المحل ❤️</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="heading">
+<h2>ABOUT CAVALLO</h2>
+<p data-ar="الأناقة تبدأ من اختيارك. في CAVALLO نهتم بتقديم ملابس تجمع بين الجودة والأناقة." data-en="Style starts with your choice. At CAVALLO, we care about quality and fashion.">الأناقة تبدأ من اختيارك. في CAVALLO نهتم بتقديم ملابس تجمع بين الجودة والأناقة.</p>
+</div>
+</section>
+
+<section class="payment">
+<div class="heading">
+<h2 data-ar="طرق الدفع" data-en="PAYMENT METHODS">طرق الدفع</h2>
+<p data-ar="يمكنك الدفع عن طريق InstaPay" data-en="You can pay using InstaPay">يمكنك الدفع عن طريق InstaPay</p>
+<p><strong>InstaPay</strong></p>
+<p>hanysarmi3@instapay</p>
+<button class="btn" onclick="copyInsta()" data-ar="نسخ حساب الدفع" data-en="Copy Payment Account">نسخ حساب الدفع</button>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="heading">
+<h2 data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</h2>
+<p data-ar="يسعدنا استقبال استفساراتك وطلباتك" data-en="We are happy to receive your questions and orders">يسعدنا استقبال استفساراتك وطلباتك</p>
+<p>01033016230</p>
+<p>01221296017</p>
+<a class="btn" href="https://wa.me/201033016230" target="_blank">WhatsApp</a>
+</div>
+</section>
+
+<footer>
+<div class="logo">CAVALLO</div>
+<p>© 2026 CAVALLO FASHION - All Rights Reserved</p>
+
+<div style="margin-top:20px;padding-top:15px;border-top:1px solid #444">
+<small style="color:#aaa">Designed & Developed by</small>
+<br>
+<a class="smarttap-link"
+href="https://mazenahmed33kl-art.github.io/SmartTap/"
+target="_blank" rel="noopener">
+SmartTap
+</a>
+<br>
+<small style="color:#777">Tap. Scan. Connect.</small>
+</div>
+</footer>
+
+<!-- لوحة إدارة المنتجات -->
+<section id="admin">
+<div class="panel">
+<h2>إدارة منتجات CAVALLO</h2>
+<p>إضافة منتج جديد</p>
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" type="number" placeholder="السعر بالجنيه">
+<input id="psize" placeholder="المقاسات المتاحة">
+<input id="pimage" placeholder="رابط صورة المنتج">
+<button class="btn" onclick="addProduct()">إضافة المنتج</button>
+<p class="small">المنتجات محفوظة على نفس المتصفح فقط.</p>
+</div>
+</section>
+
+<script>
+let lang="ar";
+let products=JSON.parse(localStorage.getItem("cavalloProducts")||"[]");
+
+function changeLang(){
+lang=lang==="ar"?"en":"ar";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelector(".lang").textContent=lang==="ar"?"EN":"AR";
+document.querySelectorAll("[data-ar]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+renderProducts();
+}
+
+function renderProducts(){
+let list=document.getElementById("productList");
+if(!products.length){
+list.innerHTML='<div class="empty">قريباً سيتم إضافة منتجات المحل ❤️</div>';
+return;
+}
+list.innerHTML=products.map((p,i)=>`
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<p class="price">${p.price} EGP</p>
+<p class="small">المقاسات: ${p.size}</p>
+<a class="order" target="_blank"
+href="https://wa.me/201033016230?text=${encodeURIComponent('أريد طلب '+p.name+' بسعر '+p.price+' جنيه')}">
+${lang==="ar"?"اطلب عبر واتساب":"Order on WhatsApp"}
+</a>
+<br>
+<button class="delete" onclick="removeProduct(${i})">حذف المنتج</button>
+</div>`).join("");
+}
+
+function addProduct(){
+let name=document.getElementById("pname").value.trim();
+let price=document.getElementById("pprice").value;
+let size=document.getElementById("psize").value.trim();
+let image=document.getElementById("pimage").value.trim();
+
+if(!name||!price||!image){
+alert("اكتب الاسم والسعر ورابط الصورة");
+return;
+}
+products.push({name,price,size,image});
+localStorage.setItem("cavalloProducts",JSON.stringify(products));
+renderProducts();
+alert("تمت إضافة المنتج");
+}
+
+function removeProduct(i){
+if(confirm("هل تريد حذف المنتج؟")){
+products.splice(i,1);
+localStorage.setItem("cavalloProducts",JSON.stringify(products));
+renderProducts();
+}
+}
+
+function copyInsta(){
+navigator.clipboard.writeText("hanysarmi3@instapay")
+.then(()=>alert("تم نسخ حساب InstaPay"))
+.catch(()=>alert("تعذر النسخ"));
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
