@@ -4,236 +4,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAVALLO | Fashion Store</title>
-
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f7f4;color:#191919;font-family:Arial,Tahoma,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f8f7f4;color:#191919;font-family:Arial,Tahoma,sans-serif}
 header{background:#171717;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
-nav{display:flex;gap:18px;align-items:center}
-a{text-decoration:none}
-nav a{color:white}
-button{cursor:pointer;font:inherit}
-.lang{background:transparent;color:white;border:1px solid #aaa;padding:8px 14px;border-radius:5px}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}a{text-decoration:none}nav a{color:white}
+button{cursor:pointer;font:inherit}.lang,.admin-link{background:transparent;color:white;border:1px solid #aaa;padding:8px 14px;border-radius:5px}
 .hero{min-height:440px;background:linear-gradient(90deg,#0008,#000b),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;color:white;display:flex;align-items:center;padding:65px 9%}
-.hero h1{font-size:58px;letter-spacing:5px;margin:0}
-.hero p{font-size:18px;color:#ddd}
+.hero h1{font-size:58px;letter-spacing:5px;margin:0}.hero p{font-size:18px;color:#ddd}
 .btn{display:inline-block;background:#ad9068;color:white;border:0;padding:13px 25px;margin-top:15px;border-radius:3px}
-section{padding:55px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:30px;letter-spacing:2px}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+section{padding:55px 7%}.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:30px;letter-spacing:2px}.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
 .category,.product{background:white;padding:14px;text-align:center;border:1px solid #eee}
 .category img,.product img{width:100%;height:240px;object-fit:cover;background:#eee}
-.product h3{margin:12px 0 5px}
-.price{font-weight:bold;color:#98764e;font-size:19px}
-.small{color:#777;font-size:14px}
-.order{background:#171717;color:white;border:0;padding:11px 20px;margin:10px;display:inline-block}
-.empty{grid-column:1/-1;text-align:center;color:#777;padding:35px}
-.about{background:#eee;text-align:center}
-.payment{background:#222;color:white;text-align:center}
-.payment p{color:#ddd}
-.payment strong{color:#d9bc91}
-.contact{background:#f0eee9;text-align:center}
-footer{background:#171717;color:#aaa;text-align:center;padding:30px 15px}
-footer .logo{color:white}
+.product h3{margin:12px 0 5px}.price{font-weight:bold;color:#98764e;font-size:19px}.small{color:#777;font-size:14px}
+.order{background:#171717;color:white;border:0;padding:11px 20px;margin:10px;display:inline-block}.empty{grid-column:1/-1;text-align:center;color:#777;padding:35px}
+.about{background:#eee;text-align:center}.payment{background:#222;color:white;text-align:center}.payment p{color:#ddd}.payment strong{color:#d9bc91}
+.contact{background:#f0eee9;text-align:center}footer{background:#171717;color:#aaa;text-align:center;padding:30px 15px}footer .logo{color:white}
 .smarttap-link{display:inline-block;color:#39bdf8;font-size:24px;font-weight:bold;letter-spacing:2px;margin-top:7px;text-decoration:none;transition:.3s}
 .smarttap-link:hover{color:#fff;transform:scale(1.06)}
-#admin{display:none}
-.panel{background:white;padding:20px;border:1px solid #ddd;max-width:600px;margin:20px auto}
-.panel input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc}
-.delete{background:#a33;color:white;border:0;padding:8px}
-@media(max-width:650px){
-header{padding:15px 4%}
-nav{gap:9px;font-size:12px}
-.logo{font-size:21px}
-.hero h1{font-size:39px}
-.hero{min-height:350px}
-section{padding:40px 5%}
-.category img,.product img{height:210px}
-}
+#adminArea{display:none;background:#eee;padding:35px 5%}.panel{background:white;padding:22px;border:1px solid #ddd;max-width:850px;margin:15px auto;border-radius:8px}
+.panel input,.panel textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:4px}
+.panel label{display:block;margin-top:10px}.panel button{margin:6px 4px 6px 0}.danger{background:#a33;color:white;border:0;padding:9px 13px}
+.status{padding:10px;background:#f4f0e9;margin:10px 0;border-radius:4px}.hidden{display:none!important}
+@media(max-width:650px){header{padding:15px 4%;align-items:flex-start}.logo{font-size:21px}nav{gap:8px;font-size:12px}.hero h1{font-size:39px}.hero{min-height:350px}section{padding:40px 5%}.category img,.product img{height:210px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">CAVALLO</div>
 <nav>
-<a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-<a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a>
-<a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
-<a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+<a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a>
 <button class="lang" onclick="changeLang()">EN</button>
+<button class="admin-link" onclick="openAdmin()">إدارة المتجر</button>
 </nav>
 </header>
-
-<div class="hero" id="home">
-<div>
-<p>CAVALLO FASHION</p>
-<h1>STYLE YOUR<br>OWN WAY.</h1>
-<p data-ar="اكتشف أحدث صيحات الموضة والأناقة" data-en="Discover the latest fashion and style">اكتشف أحدث صيحات الموضة والأناقة</p>
-<a href="#products" class="btn" data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</a>
-</div>
-</div>
-
-<section>
-<div class="heading">
-<h2 data-ar="أقسامنا" data-en="OUR COLLECTIONS">أقسامنا</h2>
-<p data-ar="اختار الستايل المناسب ليك" data-en="Choose your favorite style">اختار الستايل المناسب ليك</p>
-</div>
+<div class="hero" id="home"><div><p>CAVALLO FASHION</p><h1>STYLE YOUR<br>OWN WAY.</h1><p>اكتشف أحدث صيحات الموضة والأناقة</p><a href="#products" class="btn">تسوق الآن</a></div></div>
+<section><div class="heading"><h2>أقسامنا</h2><p>اختار الستايل المناسب ليك</p></div>
 <div class="categories">
-<div class="category">
-<img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600" alt="Men">
-<h3 data-ar="ملابس رجالي" data-en="Men">ملابس رجالي</h3>
+<div class="category"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600" alt="تيشيرتات رجالي"><h3>تيشيرتات رجالي</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600" alt="قمصان رجالي"><h3>قمصان رجالي</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600" alt="بناطيل رجالي"><h3>بناطيل رجالي</h3></div>
+</div></section>
+<section id="products"><div class="heading"><h2>منتجاتنا</h2><p>اكتشف أحدث الملابس الرجالي المتاحة في المحل</p></div><div class="products" id="productList"><div class="empty">جاري تحميل المنتجات...</div></div></section>
+<section class="about" id="about"><div class="heading"><h2>ABOUT CAVALLO</h2><p>الأناقة الرجالي تبدأ من اختيارك. في CAVALLO نهتم بتقديم ملابس رجالي تجمع بين الجودة والأناقة.</p></div></section>
+<section class="payment"><div class="heading"><h2>طرق الدفع</h2><p>يمكنك الدفع عن طريق InstaPay</p><p><strong>InstaPay</strong></p><p>hanysarmi3@instapay</p><button class="btn" onclick="copyInsta()">نسخ حساب الدفع</button></div></section>
+<section class="contact" id="contact"><div class="heading"><h2>تواصل معنا</h2><p>يسعدنا استقبال استفساراتك وطلباتك</p><p>01033016230</p><p>01221296017</p><a class="btn" href="https://wa.me/201033016230" target="_blank" rel="noopener">WhatsApp</a></div></section>
+<section id="adminArea">
+<div class="panel" id="loginPanel">
+<h2>تسجيل دخول إدارة CAVALLO</h2><p class="small">الدخول للمديرين المضافين فقط.</p>
+<input id="loginEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+<input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button class="btn" onclick="signIn()">دخول</button><button onclick="closeAdmin()">إغلاق</button><div id="loginMessage" class="status" aria-live="polite"></div>
 </div>
-<div class="category">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
-<h3 data-ar="أحدث الموديلات" data-en="New Arrivals">أحدث الموديلات</h3>
-</div>
-<div class="category">
-<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Style">
-<h3 data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</h3>
-</div>
-</div>
-</section>
-
-<section id="products">
-<div class="heading">
-<h2 data-ar="منتجاتنا" data-en="OUR PRODUCTS">منتجاتنا</h2>
-<p data-ar="شوف المنتجات المتاحة في المحل" data-en="Explore available products in our store">شوف المنتجات المتاحة في المحل</p>
-</div>
-<div class="products" id="productList">
-<div class="empty">قريباً سيتم إضافة منتجات المحل ❤️</div>
-</div>
-</section>
-
-<section class="about" id="about">
-<div class="heading">
-<h2>ABOUT CAVALLO</h2>
-<p data-ar="الأناقة تبدأ من اختيارك. في CAVALLO نهتم بتقديم ملابس تجمع بين الجودة والأناقة." data-en="Style starts with your choice. At CAVALLO, we care about quality and fashion.">الأناقة تبدأ من اختيارك. في CAVALLO نهتم بتقديم ملابس تجمع بين الجودة والأناقة.</p>
-</div>
-</section>
-
-<section class="payment">
-<div class="heading">
-<h2 data-ar="طرق الدفع" data-en="PAYMENT METHODS">طرق الدفع</h2>
-<p data-ar="يمكنك الدفع عن طريق InstaPay" data-en="You can pay using InstaPay">يمكنك الدفع عن طريق InstaPay</p>
-<p><strong>InstaPay</strong></p>
-<p>hanysarmi3@instapay</p>
-<button class="btn" onclick="copyInsta()" data-ar="نسخ حساب الدفع" data-en="Copy Payment Account">نسخ حساب الدفع</button>
-</div>
-</section>
-
-<section class="contact" id="contact">
-<div class="heading">
-<h2 data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</h2>
-<p data-ar="يسعدنا استقبال استفساراتك وطلباتك" data-en="We are happy to receive your questions and orders">يسعدنا استقبال استفساراتك وطلباتك</p>
-<p>01033016230</p>
-<p>01221296017</p>
-<a class="btn" href="https://wa.me/201033016230" target="_blank">WhatsApp</a>
-</div>
-</section>
-
-<footer>
-<div class="logo">CAVALLO</div>
-<p>© 2026 CAVALLO FASHION - All Rights Reserved</p>
-
-<div style="margin-top:20px;padding-top:15px;border-top:1px solid #444">
-<small style="color:#aaa">Designed & Developed by</small>
-<br>
-<a class="smarttap-link"
-href="https://mazenahmed33kl-art.github.io/SmartTap/"
-target="_blank" rel="noopener">
-SmartTap
-</a>
-<br>
-<small style="color:#777">Tap. Scan. Connect.</small>
-</div>
-</footer>
-
-<!-- لوحة إدارة المنتجات -->
-<section id="admin">
-<div class="panel">
-<h2>إدارة منتجات CAVALLO</h2>
-<p>إضافة منتج جديد</p>
+<div class="panel hidden" id="dashboard">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>لوحة تحكم CAVALLO</h2><button onclick="signOut()">تسجيل الخروج</button></div>
+<div id="roleMessage" class="status"></div>
+<h3 id="formTitle">إضافة منتج جديد</h3>
 <input id="pname" placeholder="اسم المنتج">
-<input id="pprice" type="number" placeholder="السعر بالجنيه">
-<input id="psize" placeholder="المقاسات المتاحة">
-<input id="pimage" placeholder="رابط صورة المنتج">
-<button class="btn" onclick="addProduct()">إضافة المنتج</button>
-<p class="small">المنتجات محفوظة على نفس المتصفح فقط.</p>
+<textarea id="pdescription" rows="2" placeholder="وصف المنتج (اختياري)"></textarea>
+<input id="pprice" type="number" min="0" step="0.01" placeholder="السعر بالجنيه">
+<input id="pcategory" placeholder="القسم (تيشيرتات / قمصان / بناطيل / جاكيتات / أحذية / إكسسوارات رجالي)">
+<input id="psize" placeholder="المقاسات، افصل بينها بفاصلة مثل S,M,L,XL">
+<label>صورة المنتج (صورة واحدة لكل منتج حاليًا)</label><input id="pimage" type="file" accept="image/*">
+<button class="btn" onclick="saveProduct()">حفظ المنتج</button><button onclick="resetForm()">إلغاء التعديل</button>
+<div id="adminMessage" class="status" aria-live="polite"></div>
+<h3>المنتجات الحالية</h3><div id="adminProducts"></div>
 </div>
 </section>
+<footer><div class="logo">CAVALLO</div><p>© 2026 CAVALLO FASHION - All Rights Reserved</p>
+<div style="margin-top:20px;padding-top:15px;border-top:1px solid #444"><small style="color:#aaa">Designed & Developed by</small><br>
+<a class="smarttap-link" href="https://mazenahmed33kl-art.github.io/SmartTap/" target="_blank" rel="noopener">SmartTap</a><br><small style="color:#777">Tap. Scan. Connect.</small></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let lang="ar";
-let products=JSON.parse(localStorage.getItem("cavalloProducts")||"[]");
+const SUPABASE_URL = "https://llmpxaazdkvmsumhaacl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_H2LvgDAfhjTkYWs4i-reCQ_mpfaPW6G";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const BUCKET = "product-images";
+let currentUser = null, currentRole = null, editingId = null, products = [];
 
-function changeLang(){
-lang=lang==="ar"?"en":"ar";
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.querySelector(".lang").textContent=lang==="ar"?"EN":"AR";
-document.querySelectorAll("[data-ar]").forEach(el=>{
-el.textContent=el.dataset[lang];
-});
-renderProducts();
+function openAdmin(){document.getElementById("adminArea").style.display="block";document.getElementById("adminArea").scrollIntoView({behavior:"smooth"});checkSession();}
+function closeAdmin(){document.getElementById("adminArea").style.display="none";}
+function message(id,text){document.getElementById(id).textContent=text;}
+async function checkSession(){
+ const {data:{session}} = await db.auth.getSession();
+ if(!session){showLogin();return;}
+ currentUser=session.user;
+ const {data:roleRow,error}=await db.from("user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
+ if(error || !roleRow || !["admin","manager"].includes(roleRow.role)){await db.auth.signOut();currentUser=null;showLogin();message("loginMessage","هذا الحساب ليس لديه صلاحية إدارة المتجر.");return;}
+ currentRole=roleRow.role;showDashboard();await loadAdminProducts();
 }
-
-function renderProducts(){
-let list=document.getElementById("productList");
-if(!products.length){
-list.innerHTML='<div class="empty">قريباً سيتم إضافة منتجات المحل ❤️</div>';
-return;
+function showLogin(){document.getElementById("loginPanel").classList.remove("hidden");document.getElementById("dashboard").classList.add("hidden");}
+function showDashboard(){document.getElementById("loginPanel").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");message("roleMessage",currentRole==="admin"?"أنت المدير الرئيسي للمتجر.":"أنت مدير المتجر.");}
+async function signIn(){
+ const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+ if(!email||!password){message("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.");return;}
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message("loginMessage","تعذر تسجيل الدخول: "+error.message);return;}
+ await checkSession();
 }
-list.innerHTML=products.map((p,i)=>`
-<div class="product">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<p class="price">${p.price} EGP</p>
-<p class="small">المقاسات: ${p.size}</p>
-<a class="order" target="_blank"
-href="https://wa.me/201033016230?text=${encodeURIComponent('أريد طلب '+p.name+' بسعر '+p.price+' جنيه')}">
-${lang==="ar"?"اطلب عبر واتساب":"Order on WhatsApp"}
-</a>
-<br>
-<button class="delete" onclick="removeProduct(${i})">حذف المنتج</button>
-</div>`).join("");
+async function signOut(){await db.auth.signOut();currentUser=null;currentRole=null;showLogin();message("loginMessage","تم تسجيل الخروج.");}
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("id,name,description,price,category,sizes,image_url").eq("is_active",true).order("created_at",{ascending:false});
+ const list=document.getElementById("productList");
+ if(error){list.textContent="تعذر تحميل المنتجات حاليًا.";return;}
+ products=data||[];
+ if(!products.length){list.innerHTML='<div class="empty">قريباً سيتم إضافة منتجات المحل ❤️</div>';return;}
+ list.replaceChildren();
+ products.forEach(p=>{
+  const card=document.createElement("div");card.className="product";
+  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.name;card.appendChild(img);}
+  const title=document.createElement("h3");title.textContent=p.name;card.appendChild(title);
+  const price=document.createElement("p");price.className="price";price.textContent=p.price+" EGP";card.appendChild(price);
+  const sizes=document.createElement("p");sizes.className="small";sizes.textContent="المقاسات: "+((p.sizes||[]).join(", ")||"غير محدد");card.appendChild(sizes);
+  if(p.description){const desc=document.createElement("p");desc.className="small";desc.textContent=p.description;card.appendChild(desc);}
+  const order=document.createElement("a");order.className="order";order.target="_blank";order.rel="noopener";order.href="https://wa.me/201033016230?text="+encodeURIComponent("أريد طلب "+p.name+" بسعر "+p.price+" جنيه");order.textContent="اطلب عبر واتساب";card.appendChild(order);
+  list.appendChild(card);
+ });
 }
-
-function addProduct(){
-let name=document.getElementById("pname").value.trim();
-let price=document.getElementById("pprice").value;
-let size=document.getElementById("psize").value.trim();
-let image=document.getElementById("pimage").value.trim();
-
-if(!name||!price||!image){
-alert("اكتب الاسم والسعر ورابط الصورة");
-return;
+async function loadAdminProducts(){
+ const {data,error}=await db.from("products").select("id,name,price,category,sizes,image_url").eq("is_active",true).order("created_at",{ascending:false});
+ const wrap=document.getElementById("adminProducts");wrap.replaceChildren();
+ if(error){wrap.textContent="تعذر تحميل المنتجات: "+error.message;return;}
+ (data||[]).forEach(p=>{
+  const row=document.createElement("div");row.className="status";
+  const title=document.createElement("strong");title.textContent=p.name+" — "+p.price+" جنيه ";row.appendChild(title);
+  const edit=document.createElement("button");edit.textContent="تعديل";edit.onclick=()=>editProduct(p);row.appendChild(edit);
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>deleteProduct(p.id);row.appendChild(del);
+  wrap.appendChild(row);
+ });
+ if(!(data||[]).length)wrap.textContent="لا توجد منتجات مضافة حتى الآن.";
 }
-products.push({name,price,size,image});
-localStorage.setItem("cavalloProducts",JSON.stringify(products));
-renderProducts();
-alert("تمت إضافة المنتج");
+function editProduct(p){
+ editingId=p.id;document.getElementById("formTitle").textContent="تعديل المنتج";
+ document.getElementById("pname").value=p.name||"";document.getElementById("pprice").value=p.price||"";
+ document.getElementById("pcategory").value=p.category||"";document.getElementById("psize").value=(p.sizes||[]).join(",");
+ document.getElementById("pdescription").value=p.description||"";document.getElementById("pimage").value="";
+ document.getElementById("formTitle").scrollIntoView({behavior:"smooth"});
 }
-
-function removeProduct(i){
-if(confirm("هل تريد حذف المنتج؟")){
-products.splice(i,1);
-localStorage.setItem("cavalloProducts",JSON.stringify(products));
-renderProducts();
+function resetForm(){editingId=null;["pname","pdescription","pprice","pcategory","psize","pimage"].forEach(id=>document.getElementById(id).value="");document.getElementById("formTitle").textContent="إضافة منتج جديد";}
+async function saveProduct(){
+ const name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value);
+ const description=document.getElementById("pdescription").value.trim(),category=document.getElementById("pcategory").value.trim();
+ const sizes=document.getElementById("psize").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const file=document.getElementById("pimage").files[0];
+ if(!name||!document.getElementById("pprice").value||!Number.isFinite(price)||price<0){message("adminMessage","اكتب اسم المنتج وسعرًا صحيحًا.");return;}
+ let image_url=null;
+ if(file){
+  if(!file.type.startsWith("image/")){message("adminMessage","اختر ملف صورة فقط.");return;}
+  if(file.size>5*1024*1024){message("adminMessage","حجم الصورة أكبر من 5 ميجابايت؛ قلل حجمها أولًا.");return;}
+  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"").toLowerCase()||"jpg";
+  const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+  const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError){message("adminMessage","فشل رفع الصورة: "+uploadError.message);return;}
+  image_url=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+ } else if(!editingId){message("adminMessage","اختار صورة للمنتج.");return;}
+ const payload={name,description,price,category,sizes,is_active:true};
+ if(image_url)payload.image_url=image_url;
+ let result;
+ if(editingId)result=await db.from("products").update(payload).eq("id",editingId);
+ else {payload.image_url=image_url;result=await db.from("products").insert(payload);}
+ if(result.error){message("adminMessage","تعذر حفظ المنتج: "+result.error.message);return;}
+ message("adminMessage","تم حفظ المنتج بنجاح.");
+ resetForm();await loadProducts();await loadAdminProducts();
 }
+async function deleteProduct(id){
+ if(!confirm("هل تريد حذف هذا المنتج؟"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){message("adminMessage","تعذر حذف المنتج: "+error.message);return;}
+ message("adminMessage","تم حذف المنتج.");await loadProducts();await loadAdminProducts();
 }
-
-function copyInsta(){
-navigator.clipboard.writeText("hanysarmi3@instapay")
-.then(()=>alert("تم نسخ حساب InstaPay"))
-.catch(()=>alert("تعذر النسخ"));
-}
-
-renderProducts();
+function changeLang(){alert("سيتم استكمال تبديل اللغة في تحديث لاحق.");}
+function copyInsta(){navigator.clipboard.writeText("hanysarmi3@instapay").then(()=>alert("تم نسخ حساب InstaPay")).catch(()=>alert("تعذر النسخ"));}
+loadProducts();
 </script>
-
 </body>
 </html>
